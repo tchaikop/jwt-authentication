@@ -53,9 +53,9 @@ public class JWTAuthenticationFilter extends OncePerRequestFilter {
 
 					SecurityContextHolder.getContext().setAuthentication(authentication);
 				}
-			} catch (Exception e) { //불량 출입증=>출입 허가 없이 초기화
-				// 토큰이 만료되었거나 유효하지 않은 경우 인증 없이 다음 필터로 진행
-				SecurityContextHolder.clearContext();
+			} catch (Exception e) {
+			    e.printStackTrace();
+			    SecurityContextHolder.clearContext();
 			}
 		}
 			//검사 끝났으니 다음 컨트롤러 요청으로 보내기
